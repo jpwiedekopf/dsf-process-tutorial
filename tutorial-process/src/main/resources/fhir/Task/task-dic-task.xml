@@ -1,0 +1,38 @@
+<Task xmlns="http://hl7.org/fhir">
+    <meta>
+        <profile value="http://example.org/fhir/StructureDefinition/task-start-dic-process|#{version}"/>
+    </meta>
+    <status value="draft"/>
+    <intent value="order"/>
+    <authoredOn value="#{date}" />
+    <instantiatesCanonical value="http://example.org/bpe/Process/dicProcess|#{version}"/>
+    <identifier>
+        <system value="http://dsf.dev/sid/task-identifier"/>
+        <value value="http://example.org/bpe/Process/dicProcess/#{version}/task-start-dic-process"/>
+    </identifier>
+    <requester>
+        <type value="Organization"/>
+        <identifier>
+            <system value="http://dsf.dev/sid/organization-identifier"/>
+            <value value="#{organization}"/>
+        </identifier>
+    </requester>
+    <restriction>
+        <recipient>
+            <type value="Organization"/>
+            <identifier>
+                <system value="http://dsf.dev/sid/organization-identifier"/>
+                <value value="#{organization}"/>
+            </identifier>
+        </recipient>
+    </restriction>
+    <input>
+        <type>
+            <coding>
+                <system value="http://dsf.dev/fhir/CodeSystem/bpmn-message"/>
+                <code value="message-name"/>
+            </coding>
+        </type>
+        <valueString value="startDicProcess"/>
+    </input>
+</Task>
