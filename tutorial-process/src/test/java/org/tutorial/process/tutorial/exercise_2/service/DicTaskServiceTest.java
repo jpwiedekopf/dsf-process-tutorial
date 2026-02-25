@@ -198,6 +198,7 @@ public class DicTaskServiceTest
 		}
 		catch (NullPointerException e)
 		{
+			logger.error(e.getMessage(), e);
 			logger.error(
 					"You might see this error message when calling 'getCurrentTasks' or 'getLatestTask' in your service delegate because those methods return an empty list in case of 'getCurrentTasks' or null in case of 'getLatestTask'. You shouldn't be using them here. Check their Java Doc for more information");
 		}

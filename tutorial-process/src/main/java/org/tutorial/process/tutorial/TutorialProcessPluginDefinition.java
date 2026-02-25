@@ -20,11 +20,15 @@ public class TutorialProcessPluginDefinition extends AbstractProcessPluginDefini
         String aDicProcess = "fhir/ActivityDefinition/dic-process.xml";
         String sTaskDicProcess = "fhir/StructureDefinition/task-start-dic-process.xml";
         String tTaskDraftStartDicProcess = "fhir/Task/task-dic-task.xml";
+        String cCodeSystem = "fhir/CodeSystem/tutorial.xml";
+        String vValueSet = "fhir/ValueSet/tutorial.xml";
 
         return Map.of(ConstantsTutorial.PROCESS_NAME_FULL_DIC, List.of(
                 aDicProcess,
                 sTaskDicProcess,
-                tTaskDraftStartDicProcess
+                tTaskDraftStartDicProcess,
+                cCodeSystem,
+                vValueSet
         ));
     }
 

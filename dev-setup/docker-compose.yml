@@ -386,6 +386,7 @@ services:
             token-role: admin
             dsf-role:
               - ADMIN
+      EXAMPLE_ORG_ENABLELOGGING: true
 
     networks:
       dic-bpe-frontend:

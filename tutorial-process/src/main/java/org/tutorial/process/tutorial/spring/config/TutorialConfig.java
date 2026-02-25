@@ -1,5 +1,7 @@
 package org.tutorial.process.tutorial.spring.config;
 
+import dev.dsf.bpe.v2.documentation.ProcessDocumentation;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.config.ConfigurableBeanFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,9 +20,14 @@ public class TutorialConfig {
      */
     @Bean
     @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-    public static DicTask dicTask() {
-        return new DicTask();
+    public DicTask dicTask() {
+        return new DicTask(enableLogging);
     }
+
+    @Value("${example.org.enableLogging:false}")
+    @ProcessDocumentation(description = "Enables logging of the dic process", processNames = {"dicProcess"})
+    private boolean enableLogging;
+
 
     @Bean
     public static ActivityPrototypeBeanCreator activityPrototypeBeanCreator() {
