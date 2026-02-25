@@ -33,10 +33,26 @@ public class DicTask implements ServiceTask {
         }
 
         Optional<String> firstInputParameter = api.getTaskHelper().getFirstInputParameterStringValue(variables.getStartTask(), CODESYSTEM_TUTORIAL, CODESYSTEM_TUTORIAL_VALUE_TUTORIAL_INPUT);
-        firstInputParameter.ifPresentOrElse(value -> logger.info("Received input parameter with value {}", value), () -> logger.warn("Started task with no input parameter"));
+
+        firstInputParameter.ifPresentOrElse(value -> {
+            logger.info("Received input parameter with value {}", value);
+            boolean sendMessage = false;
+            try {
+                if (Integer.parseInt(value) == 42) {
+                    sendMessage = true;
+                    logger.info("Sending message");
+                } else {
+                    logger.info("Not sending message, not the answer: {}", value);
+                }
+            } catch (NumberFormatException e) {
+                logger.info("Not sending message, not a number: {}", value);
+            }
+            variables.setBoolean("sendMessage", sendMessage);
+        }, () -> logger.error("No input parameter found"));
 
         Target target = variables.createTarget("cos.dsf.test", "cos.dsf.test_Endpoint", "https://cos/fhir");
         variables.setTarget(target);
+
 
     }
 }

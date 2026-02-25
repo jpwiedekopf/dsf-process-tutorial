@@ -2,17 +2,17 @@
 <bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1yb5vw3" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.44.0">
   <bpmn:process id="exampleorg_dicProcess" isExecutable="true" camunda:versionTag="#{version}">
     <bpmn:extensionElements />
-    <bpmn:startEvent id="startDicProcess">
+    <bpmn:startEvent id="startDicProcess" name="startDicProcess">
       <bpmn:outgoing>Flow_1ec43cj</bpmn:outgoing>
       <bpmn:messageEventDefinition messageRef="Message_1nn2wdw" />
     </bpmn:startEvent>
     <bpmn:serviceTask id="Activity_1tegofl" name="Dic Task" camunda:class="org.tutorial.process.tutorial.service.DicTask">
       <bpmn:incoming>Flow_1ec43cj</bpmn:incoming>
-      <bpmn:outgoing>Flow_0l82ieg</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1v9ad8u</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sequenceFlow id="Flow_1ec43cj" sourceRef="startDicProcess" targetRef="Activity_1tegofl" />
     <bpmn:endEvent id="event_endDicMessage" name="endDicMessage">
-      <bpmn:incoming>Flow_0l82ieg</bpmn:incoming>
+      <bpmn:incoming>Flow_14x4vee</bpmn:incoming>
       <bpmn:messageEventDefinition id="MessageEventDefinition_04xtz3d" camunda:class="org.tutorial.process.tutorial.message.HelloCosMessage">
         <bpmn:extensionElements>
           <camunda:field name="instantiatesCanonical">
@@ -27,31 +27,76 @@
         </bpmn:extensionElements>
       </bpmn:messageEventDefinition>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_0l82ieg" sourceRef="Activity_1tegofl" targetRef="event_endDicMessage" />
+    <bpmn:exclusiveGateway id="Gateway_01hztd3" name="test variable &#34;sendMessage&#34;">
+      <bpmn:extensionElements />
+      <bpmn:incoming>Flow_1v9ad8u</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uexsli</bpmn:outgoing>
+      <bpmn:outgoing>Flow_14x4vee</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_17c57jd" name="endNoMessage">
+      <bpmn:incoming>Flow_0uexsli</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0uexsli" name="false" sourceRef="Gateway_01hztd3" targetRef="Event_17c57jd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!sendMessage}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_14x4vee" name="true" sourceRef="Gateway_01hztd3" targetRef="event_endDicMessage">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${sendMessage}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1v9ad8u" sourceRef="Activity_1tegofl" targetRef="Gateway_01hztd3" />
   </bpmn:process>
   <bpmn:message id="Message_1nn2wdw" name="startDicProcess" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="exampleorg_dicProcess">
       <bpmndi:BPMNShape id="StartEvent_0x5gijn_di" bpmnElement="startDicProcess">
         <dc:Bounds x="179" y="103" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="146" width="78" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0hg0c8i_di" bpmnElement="Activity_1tegofl">
         <dc:Bounds x="290" y="81" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0krre7r_di" bpmnElement="event_endDicMessage">
-        <dc:Bounds x="472" y="103" width="36" height="36" />
+        <dc:Bounds x="612" y="192" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="451" y="146" width="79" height="14" />
+          <dc:Bounds x="590" y="238" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_01hztd3_di" bpmnElement="Gateway_01hztd3" isMarkerVisible="true">
+        <dc:Bounds x="465" y="96" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="453" y="66" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_17c57jd_di" bpmnElement="Event_17c57jd">
+        <dc:Bounds x="612" y="103" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="592" y="146" width="78" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1ec43cj_di" bpmnElement="Flow_1ec43cj">
         <di:waypoint x="215" y="121" />
         <di:waypoint x="290" y="121" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0l82ieg_di" bpmnElement="Flow_0l82ieg">
+      <bpmndi:BPMNEdge id="Flow_0uexsli_di" bpmnElement="Flow_0uexsli">
+        <di:waypoint x="515" y="121" />
+        <di:waypoint x="612" y="121" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="552" y="103" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14x4vee_di" bpmnElement="Flow_14x4vee">
+        <di:waypoint x="490" y="146" />
+        <di:waypoint x="490" y="210" />
+        <di:waypoint x="612" y="210" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="496" y="175" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1v9ad8u_di" bpmnElement="Flow_1v9ad8u">
         <di:waypoint x="390" y="121" />
-        <di:waypoint x="472" y="121" />
+        <di:waypoint x="465" y="121" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

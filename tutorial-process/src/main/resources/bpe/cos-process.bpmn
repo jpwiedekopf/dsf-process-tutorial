@@ -8,7 +8,7 @@
       <bpmn:extensionElements />
       <bpmn:incoming>SequenceFlow_0oyvmcd</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:startEvent id="startHelloCos">
+    <bpmn:startEvent id="startHelloCos" name="startCosProcess">
       <bpmn:outgoing>SequenceFlow_0bbhq2r</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_0refdls" messageRef="Message_1bse0fm" />
     </bpmn:startEvent>
@@ -25,6 +25,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_159ms00_di" bpmnElement="startHelloCos">
         <dc:Bounds x="179" y="103" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="146" width="81" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_05gdxtg_di" bpmnElement="CosTask">
         <dc:Bounds x="280" y="81" width="100" height="80" />
