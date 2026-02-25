@@ -1,10 +1,10 @@
 .PHONY: verify lint clean docker
 
-VERSION = 1.2.0.0
-EXERCISE = 3
+VERSION = 1.3.0.0
+EXERCISE = 4
 LINTER = "./linter-cli-0.1.2.jar"
 DOCKER_COMPOSE = "./dev-setup/docker-compose.yml"
-DOCKER_SERVICES = dic-fhir dic-bpe
+DOCKER_SERVICES = dic-fhir dic-bpe cos-fhir cos-bpe
 
 clean:
 	cd tutorial-process

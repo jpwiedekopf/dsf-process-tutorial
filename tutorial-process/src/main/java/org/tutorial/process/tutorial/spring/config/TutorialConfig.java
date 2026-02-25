@@ -8,6 +8,8 @@ import org.springframework.context.annotation.Configuration;
 
 import dev.dsf.bpe.v2.spring.ActivityPrototypeBeanCreator;
 import org.springframework.context.annotation.Scope;
+import org.tutorial.process.tutorial.message.HelloCosMessage;
+import org.tutorial.process.tutorial.service.CosTask;
 import org.tutorial.process.tutorial.service.DicTask;
 
 @Configuration
@@ -31,7 +33,7 @@ public class TutorialConfig {
 
     @Bean
     public static ActivityPrototypeBeanCreator activityPrototypeBeanCreator() {
-        return new ActivityPrototypeBeanCreator();
+        return new ActivityPrototypeBeanCreator(HelloCosMessage.class, CosTask.class);
     }
 
 }

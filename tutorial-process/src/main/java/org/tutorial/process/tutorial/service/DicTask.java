@@ -3,6 +3,7 @@ package org.tutorial.process.tutorial.service;
 import dev.dsf.bpe.v2.ProcessPluginApi;
 import dev.dsf.bpe.v2.activity.ServiceTask;
 import dev.dsf.bpe.v2.error.ErrorBoundaryEvent;
+import dev.dsf.bpe.v2.variables.Target;
 import dev.dsf.bpe.v2.variables.Variables;
 import org.hl7.fhir.r4.model.Coding;
 import org.hl7.fhir.r4.model.StringType;
@@ -33,6 +34,9 @@ public class DicTask implements ServiceTask {
 
         Optional<String> firstInputParameter = api.getTaskHelper().getFirstInputParameterStringValue(variables.getStartTask(), CODESYSTEM_TUTORIAL, CODESYSTEM_TUTORIAL_VALUE_TUTORIAL_INPUT);
         firstInputParameter.ifPresentOrElse(value -> logger.info("Received input parameter with value {}", value), () -> logger.warn("Started task with no input parameter"));
+
+        Target target = variables.createTarget("cos.dsf.test", "cos.dsf.test_Endpoint", "https://cos/fhir");
+        variables.setTarget(target);
 
     }
 }
