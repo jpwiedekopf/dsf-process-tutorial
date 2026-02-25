@@ -89,7 +89,7 @@ public class ActivityDefinitionProfileTest
 		assertNotNull(processAuthorization);
 
 		List<Extension> requesters = processAuthorization.getExtensionsByUrl("requester");
-		assertTrue(requesters.size() == 2);
+        assertEquals(2, requesters.size());
 
 		Extension localAllPractitionerRequester = requesters.stream()
 				.filter(r -> ((Coding) r.getValue()).getCode().equals("LOCAL_ALL_PRACTITIONER")).findFirst().get();

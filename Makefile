@@ -1,7 +1,7 @@
 .PHONY: verify lint clean docker
 
-VERSION = 1.1.0.0
-EXERCISE = 2
+VERSION = 1.2.0.0
+EXERCISE = 3
 LINTER = "./linter-cli-0.1.2.jar"
 DOCKER_COMPOSE = "./dev-setup/docker-compose.yml"
 DOCKER_SERVICES = dic-fhir dic-bpe

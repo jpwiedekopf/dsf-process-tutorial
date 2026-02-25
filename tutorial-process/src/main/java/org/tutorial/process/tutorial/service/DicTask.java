@@ -31,11 +31,8 @@ public class DicTask implements ServiceTask {
             variables.getStartTask().getRestriction().getRecipient().forEach(reference -> logger.info("Received a task {} for recipient {} in namespace {}", variables.getStartTask().getId(), reference.getIdentifier().getValue(), reference.getIdentifier().getSystem()));
         }
 
-        Optional<Task.ParameterComponent> firstInputParameter = api.getTaskHelper().getFirstInputParameter(variables.getStartTask(), CODESYSTEM_TUTORIAL, CODESYSTEM_TUTORIAL_VALUE_TUTORIAL_INPUT, StringType.class);
-        firstInputParameter.ifPresentOrElse(parameterComponent -> {
-            StringType value = (StringType) parameterComponent.getValue();
-            logger.info("Received input parameter with value {}", value.getValue());
-        }, () -> logger.warn("Started task with no input parameter"));
+        Optional<String> firstInputParameter = api.getTaskHelper().getFirstInputParameterStringValue(variables.getStartTask(), CODESYSTEM_TUTORIAL, CODESYSTEM_TUTORIAL_VALUE_TUTORIAL_INPUT);
+        firstInputParameter.ifPresentOrElse(value -> logger.info("Received input parameter with value {}", value), () -> logger.warn("Started task with no input parameter"));
 
     }
 }
