@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_17shncm" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.17.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.17.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_17shncm" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.44.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.17.0">
   <bpmn:process id="exampleorg_vote" isExecutable="true" camunda:versionTag="#{version}" camunda:historyTimeToLive="180">
     <bpmn:startEvent id="startVote">
       <bpmn:outgoing>Flow_11i4uri</bpmn:outgoing>
@@ -8,6 +8,7 @@
     <bpmn:exclusiveGateway id="Gateway_1bbrdcm" name="User Vote?">
       <bpmn:incoming>Flow_0ogc80p</bpmn:incoming>
       <bpmn:outgoing>Flow_1l9j9al</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0arwkx7</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:sequenceFlow id="Flow_1l9j9al" name="No" sourceRef="Gateway_1bbrdcm" targetRef="Activity_02cz0lm">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!userVote}</bpmn:conditionExpression>
@@ -51,9 +52,21 @@
       <bpmn:outgoing>Flow_18x3f0u</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_0g9f1w6" name="Save User Vote" camunda:class="org.tutorial.process.tutorial.service.SaveUserVote">
+      <bpmn:incoming>Flow_0qiw1fu</bpmn:incoming>
       <bpmn:outgoing>Flow_152j8i6</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sequenceFlow id="Flow_152j8i6" sourceRef="Activity_0g9f1w6" targetRef="Gateway_19jhq1t" />
+    <bpmn:sequenceFlow id="Flow_0arwkx7" name="Yes" sourceRef="Gateway_1bbrdcm" targetRef="Activity_0xch1i3">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${userVote}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:userTask id="Activity_0xch1i3" name="User form" camunda:formKey="http://example.org/fhir/Questionnaire/user-vote|#{version}">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="org.tutorial.process.tutorial.listener.UserVoteListener" event="create" id="userVote" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0arwkx7</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qiw1fu</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0qiw1fu" sourceRef="Activity_0xch1i3" targetRef="Activity_0g9f1w6" />
   </bpmn:process>
   <bpmn:message id="Message_3odpo2l" name="startVote" />
   <bpmn:message id="Message_2qca7jg" name="returnVote" />
@@ -88,6 +101,10 @@
       <bpmndi:BPMNShape id="Activity_1d4pxp6_di" bpmnElement="Activity_0g9f1w6">
         <dc:Bounds x="760" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_03fdon2_di" bpmnElement="Activity_0xch1i3">
+        <dc:Bounds x="580" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1l9j9al_di" bpmnElement="Flow_1l9j9al">
         <di:waypoint x="480" y="145" />
         <di:waypoint x="480" y="230" />
@@ -120,6 +137,17 @@
       <bpmndi:BPMNEdge id="Flow_152j8i6_di" bpmnElement="Flow_152j8i6">
         <di:waypoint x="860" y="120" />
         <di:waypoint x="945" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0arwkx7_di" bpmnElement="Flow_0arwkx7">
+        <di:waypoint x="505" y="120" />
+        <di:waypoint x="580" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="534" y="102" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qiw1fu_di" bpmnElement="Flow_0qiw1fu">
+        <di:waypoint x="680" y="120" />
+        <di:waypoint x="760" y="120" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

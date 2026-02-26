@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
 import org.tutorial.process.tutorial.listener.SetCorrelationKeyListener;
+import org.tutorial.process.tutorial.listener.UserVoteListener;
 import org.tutorial.process.tutorial.message.GoodbyeDicMessage;
 import org.tutorial.process.tutorial.message.HelloCosMessage;
 import org.tutorial.process.tutorial.message.HelloHrpMessage;
@@ -31,43 +32,38 @@ import dev.dsf.bpe.v2.documentation.ProcessDocumentation;
 import dev.dsf.bpe.v2.spring.ActivityPrototypeBeanCreator;
 
 @Configuration
-public class TutorialConfig
-{
-	@Value("${org.tutorial.process.tutorial.loggingEnabled:false}")
-	@ProcessDocumentation(description = "Set to true to enable logging", example = "true", processNames = PROCESS_NAME_FULL_DIC)
-	private boolean loggingEnabled;
+public class TutorialConfig {
+    @Value("${org.tutorial.process.tutorial.loggingEnabled:false}")
+    @ProcessDocumentation(description = "Set to true to enable logging", example = "true", processNames = PROCESS_NAME_FULL_DIC)
+    private boolean loggingEnabled;
 
-	@Value("${org.tutorial.process.tutorial.userVote:false}")
-	@ProcessDocumentation(description = "Set to true to enable users to vote", example = "true", processNames = PROCESS_NAME_FULL_VOTING_PROCESS)
-	private boolean userVote;
+    @Value("${org.tutorial.process.tutorial.userVote:false}")
+    @ProcessDocumentation(description = "Set to true to enable users to vote", example = "true", processNames = PROCESS_NAME_FULL_VOTING_PROCESS)
+    private boolean userVote;
 
-	@Bean
-	public static ActivityPrototypeBeanCreator activityPrototypeBeanCreator()
-	{
-		return new ActivityPrototypeBeanCreator(HelloCosMessage.class, CosTask.class, HelloHrpMessage.class,
-				HrpTask.class, GoodbyeDicMessage.class, StartVotingProcess.class, SelectTargets.class, StartVote.class,
-				SaveUserVote.class, AutomatedVote.class, PrepareReturnVote.class, ReturnVote.class,
-				SaveVotingResult.class, SaveTimeoutResult.class, AggregateResults.class);
-	}
+    @Bean
+    public static ActivityPrototypeBeanCreator activityPrototypeBeanCreator() {
+        return new ActivityPrototypeBeanCreator(HelloCosMessage.class, CosTask.class, HelloHrpMessage.class,
+                HrpTask.class, GoodbyeDicMessage.class, StartVotingProcess.class, SelectTargets.class, StartVote.class,
+                SaveUserVote.class, AutomatedVote.class, PrepareReturnVote.class, ReturnVote.class,
+                SaveVotingResult.class, SaveTimeoutResult.class, AggregateResults.class, UserVoteListener.class);
+    }
 
-	@Bean
-	@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-	public DicTask dicTask()
-	{
-		return new DicTask(loggingEnabled);
-	}
+    @Bean
+    @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    public DicTask dicTask() {
+        return new DicTask(loggingEnabled);
+    }
 
-	@Bean
-	@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-	public DecideWhetherUserVote decideWhetherUserVote()
-	{
-		return new DecideWhetherUserVote(userVote);
-	}
+    @Bean
+    @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    public DecideWhetherUserVote decideWhetherUserVote() {
+        return new DecideWhetherUserVote(userVote);
+    }
 
-	@Bean
-	@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-	public SetCorrelationKeyListener setCorrelationKeyListener()
-	{
-		return new SetCorrelationKeyListener();
-	}
+    @Bean
+    @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    public SetCorrelationKeyListener setCorrelationKeyListener() {
+        return new SetCorrelationKeyListener();
+    }
 }

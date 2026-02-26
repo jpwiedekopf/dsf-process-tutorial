@@ -1,0 +1,70 @@
+{
+  "resourceType": "ActivityDefinition",
+  "id": "cos-process",
+  "meta": {
+    "profile": [
+      "http://dsf.dev/fhir/StructureDefinition/activity-definition"
+    ],
+    "tag": [
+      {
+        "system": "http://dsf.dev/fhir/CodeSystem/read-access-tag",
+        "code": "ALL"
+      }
+    ]
+  },
+  "url": "http://example.org/bpe/Process/cosProcess",
+  "extension": [
+    {
+      "url": "http://dsf.dev/fhir/StructureDefinition/extension-process-authorization",
+      "extension": [
+        {
+          "url": "message-name",
+          "valueString": "helloCos"
+        },
+        {
+          "url": "task-profile",
+          "valueCanonical": "http://example.org/fhir/StructureDefinition/task-hello-cos|#{version}"
+        },
+        {
+          "url": "requester",
+          "valueCoding": {
+            "code": "REMOTE_ORGANIZATION",
+            "system": "http://dsf.dev/fhir/CodeSystem/process-authorization",
+            "extension": [
+              {
+                "url": "http://dsf.dev/fhir/StructureDefinition/extension-process-authorization-organization",
+                "valueIdentifier": {
+                  "system": "http://dsf.dev/sid/organization-identifier",
+                  "value": "dic.dsf.test"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "url": "recipient",
+          "valueCoding": {
+            "code": "LOCAL_ORGANIZATION",
+            "system": "http://dsf.dev/fhir/CodeSystem/process-authorization",
+            "extension": [
+              {
+                "url": "http://dsf.dev/fhir/StructureDefinition/extension-process-authorization-organization",
+                "valueIdentifier": {
+                  "system": "http://dsf.dev/sid/organization-identifier",
+                  "value": "cos.dsf.test"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "status": "unknown",
+  "version": "#{version}",
+  "kind": "Task",
+  "experimental": false,
+  "date": "1970-01-01",
+  "name": "CosProcess",
+  "title": "Cos Process"
+}

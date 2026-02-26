@@ -1,0 +1,34 @@
+[
+  {
+    "outputFile": "ActivityDefinition-cos-process.json",
+    "fshName": "cos-process",
+    "fshType": "Instance",
+    "fshFile": "activitydefinitions.fsh",
+    "startLine": 30,
+    "endLine": 45
+  },
+  {
+    "outputFile": "CodeSystem-tutorial.json",
+    "fshName": "TutorialCs",
+    "fshType": "CodeSystem",
+    "fshFile": "terminology.fsh",
+    "startLine": 10,
+    "endLine": 17
+  },
+  {
+    "outputFile": "StructureDefinition-task-hello-cos.json",
+    "fshName": "HelloCos",
+    "fshType": "Profile",
+    "fshFile": "structuredefinitions.fsh",
+    "startLine": 20,
+    "endLine": 36
+  },
+  {
+    "outputFile": "ValueSet-tutorial.json",
+    "fshName": "TutorialVs",
+    "fshType": "ValueSet",
+    "fshFile": "terminology.fsh",
+    "startLine": 19,
+    "endLine": 26
+  }
+]

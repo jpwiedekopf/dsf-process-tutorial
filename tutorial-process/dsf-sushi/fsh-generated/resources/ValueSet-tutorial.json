@@ -1,0 +1,31 @@
+{
+  "resourceType": "ValueSet",
+  "status": "draft",
+  "name": "TutorialVs",
+  "id": "tutorial",
+  "title": "ValueSet for Tutorial Task Input",
+  "description": "A value set that includes the codes for the tutorial task input.",
+  "version": "#{version}",
+  "url": "http://example.org/fhir/ValueSet/tutorial",
+  "meta": {
+    "profile": [
+      "http://dsf.dev/fhir/StructureDefinition/value-set"
+    ],
+    "tag": [
+      {
+        "system": "http://dsf.dev/fhir/CodeSystem/read-access-tag",
+        "code": "ALL"
+      }
+    ]
+  },
+  "publisher": "DSF Spring School",
+  "date": "1970-01-01",
+  "compose": {
+    "include": [
+      {
+        "system": "http://example.org/fhir/CodeSystem/tutorial",
+        "version": "#{version}"
+      }
+    ]
+  }
+}

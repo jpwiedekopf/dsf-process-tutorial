@@ -1,0 +1,31 @@
+{
+  "resourceType": "CodeSystem",
+  "status": "unknown",
+  "content": "complete",
+  "name": "TutorialCs",
+  "title": "Tutorial Task Input for DSF plugin dev tutorial",
+  "description": "A code system for the input of a task in the tutorial process.",
+  "version": "#{version}",
+  "url": "http://example.org/fhir/CodeSystem/tutorial",
+  "concept": [
+    {
+      "code": "tutorial-input",
+      "display": "Tutorial input parameter"
+    }
+  ],
+  "meta": {
+    "profile": [
+      "http://dsf.dev/fhir/StructureDefinition/code-system"
+    ],
+    "tag": [
+      {
+        "system": "http://dsf.dev/fhir/CodeSystem/read-access-tag",
+        "code": "ALL"
+      }
+    ]
+  },
+  "publisher": "DSF Spring School",
+  "date": "1970-01-01",
+  "caseSensitive": false,
+  "count": 1
+}

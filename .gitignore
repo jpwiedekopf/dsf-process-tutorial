@@ -1,3 +1,10 @@
+**/*.p12
+**/*.crt
+**/*.key*
+**/*.pem
+**/.DS_Store
+**/*.jar
+
 **/.classpath
 **/.project
 **/.idea/

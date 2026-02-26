@@ -1,0 +1,89 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "task-hello-cos",
+  "meta": {
+    "tag": [
+      {
+        "system": "http://dsf.dev/fhir/CodeSystem/read-access-tag",
+        "code": "ALL"
+      }
+    ],
+    "profile": [
+      "http://dsf.dev/fhir/StructureDefinition/structure-definition"
+    ]
+  },
+  "url": "http://example.org/fhir/StructureDefinition/task-hello-cos",
+  "version": "#{version}",
+  "name": "HelloCos",
+  "title": "Hello COS",
+  "status": "unknown",
+  "experimental": false,
+  "date": "1970-01-01",
+  "description": "A simple structure definition for the tutorial process.",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Task",
+  "baseDefinition": "http://dsf.dev/fhir/StructureDefinition/task",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Task.instantiatesCanonical",
+        "path": "Task.instantiatesCanonical",
+        "fixedCanonical": "http://example.org/bpe/Process/cosProcess|#{version}"
+      },
+      {
+        "id": "Task.input",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name",
+            "valueString": "Parameter"
+          }
+        ],
+        "path": "Task.input",
+        "min": 2,
+        "max": "3"
+      },
+      {
+        "id": "Task.input:message-name",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name",
+            "valueString": "Parameter"
+          }
+        ],
+        "path": "Task.input",
+        "sliceName": "message-name"
+      },
+      {
+        "id": "Task.input:message-name.value[x]",
+        "path": "Task.input.value[x]",
+        "fixedString": "helloCos"
+      },
+      {
+        "id": "Task.input:business-key",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name",
+            "valueString": "Parameter"
+          }
+        ],
+        "path": "Task.input",
+        "sliceName": "business-key"
+      },
+      {
+        "id": "Task.input:correlation-key",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-explicit-type-name",
+            "valueString": "Parameter"
+          }
+        ],
+        "path": "Task.input",
+        "sliceName": "correlation-key",
+        "max": "0"
+      }
+    ]
+  }
+}

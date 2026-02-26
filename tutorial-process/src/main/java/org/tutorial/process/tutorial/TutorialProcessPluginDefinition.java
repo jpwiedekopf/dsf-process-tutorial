@@ -49,6 +49,8 @@ public class TutorialProcessPluginDefinition extends AbstractProcessPluginDefini
 		String vVotingParameters = "fhir/ValueSet/voting-parameters.xml";
 		String vVotingResults = "fhir/ValueSet/voting-results.xml";
 
+		String qUserVote = "fhir/Questionnaire/user-vote.xml";
+
 		return Map.of(ConstantsTutorial.PROCESS_NAME_FULL_DIC,
 				List.of(aDicProcess, sTaskDicProcess, tTaskDicProcess, sTaskGoodbyeDic, cTutorial, vTutorial),
 				ConstantsTutorial.PROCESS_NAME_FULL_COS, List.of(aCosProcess, sTaskHelloCos, cTutorial, vTutorial),
@@ -59,7 +61,7 @@ public class TutorialProcessPluginDefinition extends AbstractProcessPluginDefini
 						vVotingParameters, vVotingResults),
 				ConstantsTutorial.PROCESS_NAME_FULL_VOTE,
 				List.of(aVoteProcess, sTaskStartVote, sExtensionVotingResult, cTutorial, vBinaryQuestionAnswers,
-						vTutorial, cVotingProcess, vVotingParameters, vVotingResults));
+						vTutorial, cVotingProcess, vVotingParameters, vVotingResults, qUserVote));
 	}
 
 	@Override

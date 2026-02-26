@@ -1,0 +1,5 @@
+Output File                              Name         Type        FSH File                  Lines
+ActivityDefinition-cos-process.json      cos-process  Instance    activitydefinitions.fsh   30 - 45
+CodeSystem-tutorial.json                 TutorialCs   CodeSystem  terminology.fsh           10 - 17
+StructureDefinition-task-hello-cos.json  HelloCos     Profile     structuredefinitions.fsh  20 - 36
+ValueSet-tutorial.json                   TutorialVs   ValueSet    terminology.fsh           19 - 26
