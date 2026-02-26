@@ -8,9 +8,12 @@ import org.springframework.context.annotation.Configuration;
 
 import dev.dsf.bpe.v2.spring.ActivityPrototypeBeanCreator;
 import org.springframework.context.annotation.Scope;
+import org.tutorial.process.tutorial.message.GoodbyeDicMessage;
 import org.tutorial.process.tutorial.message.HelloCosMessage;
+import org.tutorial.process.tutorial.message.HelloHrpMessage;
 import org.tutorial.process.tutorial.service.CosTask;
 import org.tutorial.process.tutorial.service.DicTask;
+import org.tutorial.process.tutorial.service.HrpTask;
 
 @Configuration
 public class TutorialConfig {
@@ -27,13 +30,22 @@ public class TutorialConfig {
     }
 
     @Value("${example.org.enableLogging:false}")
-    @ProcessDocumentation(description = "Enables logging of the dic process", processNames = {"dicProcess"})
+    @ProcessDocumentation(description = "Enables additional logging of the dic process", processNames = {"dicProcess"})
     private boolean enableLogging;
 
 
+    /**
+     * classes registered here are automatically registered as prototype beans, reducing a lot of boilerplate
+     * @return Creator that registers referenced classes as prototype beans
+     */
     @Bean
     public static ActivityPrototypeBeanCreator activityPrototypeBeanCreator() {
-        return new ActivityPrototypeBeanCreator(HelloCosMessage.class, CosTask.class);
+        return new ActivityPrototypeBeanCreator(
+                HelloCosMessage.class,
+                HelloHrpMessage.class,
+                GoodbyeDicMessage.class,
+                CosTask.class,
+                HrpTask.class);
     }
 
 }

@@ -59,5 +59,39 @@
       <sliceName value="correlation-key" />
       <max value="0" />
     </element>
+    <element id="Task.input:tutorial-input">
+      <path value="Task.input"/>
+      <sliceName value="tutorial-input"/>
+      <min value="1"/>
+      <max value="1"/>
+    </element>
+    <element id="Task.input:tutorial-input.type">
+      <path value="Task.input.type"/>
+      <binding>
+        <strength value="required"/>
+        <valueSet value="http://example.org/fhir/ValueSet/tutorial"/>
+      </binding>
+    </element>
+    <element id="Task.input:example-input.type.coding">
+      <path value="Task.input.type.coding"/>
+      <min value="1"/>
+      <max value="1"/>
+    </element>
+    <element id="Task.input:tutorial-input.type.coding.system">
+      <path value="Task.input.type.coding.system" />
+      <min value="1" />
+      <fixedUri value="http://example.org/fhir/CodeSystem/tutorial" />
+    </element>
+    <element id="Task.input:example-input.type.coding.code">
+      <path value="Task.input.type.coding.code"/>
+      <min value="1"/>
+      <fixedCode value="tutorial-input"/>
+    </element>
+    <element id="Task.input:tutorial-input.value[x]">
+      <path value="Task.input.value[x]" />
+      <type>
+        <code value="string" />
+      </type>
+    </element>
   </differential>
 </StructureDefinition>

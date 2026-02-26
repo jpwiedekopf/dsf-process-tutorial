@@ -13,5 +13,7 @@ public class CosTask implements ServiceTask
 	{
 		Target target = variables.createTarget("hrp.dsf.test", "hrp.dsf.test_Endpoint", "https://hrp/fhir");
 		variables.setTarget(target);
+
+		//task 6: forward the value from the Task.input of the dicProcess Task
 	}
 }

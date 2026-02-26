@@ -36,9 +36,11 @@ public class DicTask implements ServiceTask {
 
         firstInputParameter.ifPresentOrElse(value -> {
             logger.info("Received input parameter with value {}", value);
+            //noinspection unused - changed in ex6
             boolean sendMessage = false;
             try {
                 if (Integer.parseInt(value) == 42) {
+                    //noinspection UnusedAssignment - changed in ex6
                     sendMessage = true;
                     logger.info("Sending message");
                 } else {
@@ -47,7 +49,8 @@ public class DicTask implements ServiceTask {
             } catch (NumberFormatException e) {
                 logger.info("Not sending message, not a number: {}", value);
             }
-            variables.setBoolean("sendMessage", sendMessage);
+            //variables.setBoolean("sendMessage", sendMessage);
+            variables.setBoolean("sendMessage", true);
         }, () -> logger.error("No input parameter found"));
 
         Target target = variables.createTarget("cos.dsf.test", "cos.dsf.test_Endpoint", "https://cos/fhir");
